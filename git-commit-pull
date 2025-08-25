@@ -1,0 +1,24 @@
+#!/bin/sh
+
+read -rp "Digite a mensagem do commit: " COMMIT_MSG
+
+git commit -m "$COMMIT_MSG"
+if [ $? -eq 0 ]; then
+  echo "✅ Commit realizado com a mensagem: $COMMIT_MSG"
+else
+  echo "❌ Erro ao realizar o commit!"
+  exit 1
+fi
+
+CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+echo "Você está na branch: $CURRENT_BRANCH"
+
+read -rp "Digite o nome da branch para dar pull (default: origin/$CURRENT_BRANCH): " TARGET_BRANCH
+
+if [ -z "$TARGET_BRANCH" ]; then
+  TARGET_BRANCH="origin/$CURRENT_BRANCH"
+fi
+
+# Faz o pull
+git pull origin $TARGET_BRANCH
+echo "⬇️  Pull realizado da branch: $TARGET_BRANCH"
